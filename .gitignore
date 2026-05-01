@@ -1,0 +1,89 @@
+# schism-stack .gitignore
+# started this whole repo at like 1am after the board meeting disaster
+# Kofi said "just use a spreadsheet" i said "just use a spreadsheet" ok Kofi
+
+# --- secrets / env ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+secrets/
+config/local.yml
+config/production.yml
+
+# this one specifically, do NOT ask me why, see ticket #CR-2291
+hymnal_dispute_notes.txt
+hymnal_dispute_notes_FINAL.txt
+hymnal_dispute_notes_FINAL_v2.txt
+hymnal_dispute_notes_FINAL_v2_USE_THIS_ONE.txt
+
+# --- node ---
+node_modules/
+dist/
+.next/
+.nuxt/
+out/
+build/
+*.tsbuildinfo
+.npm
+npm-debug.log*
+yarn-error.log*
+
+# python side (the giving/tithing analytics module)
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+*.dist-info/
+# 不要问我为什么有两个dist/ — один для node один для python, разберитесь сами
+
+# --- databases ---
+*.sqlite
+*.sqlite3
+*.db
+data/local/
+dumps/
+
+# --- os garbage ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+
+# editors — whoever committed .idea/ last time you know who you are
+.idea/
+.vscode/
+*.swp
+*.swo
+.project
+.classpath
+
+# logs
+logs/
+*.log
+pids/
+*.pid
+
+# test artifacts / coverage
+coverage/
+.nyc_output/
+htmlcov/
+.pytest_cache/
+junit.xml
+
+# misc / temporary
+*.tmp
+*.bak
+*.orig
+tmp/
+temp/
+
+# the seating chart exports from the great schism of 2023, do not commit these
+# they are legally sensitive apparently (Fatima's words not mine)
+seating_exports/
+faction_*.csv
+reconciliation_attempt_*.pdf
